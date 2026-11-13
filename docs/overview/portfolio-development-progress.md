@@ -65,6 +65,12 @@ validation scripts do not alter frozen v1 capability states while execution,
 treasury, and capital gates remain blocked; the displayed portfolio, ACS, and
 Trading values therefore remain unchanged.
 
+The same review separately audited activity from 30 October through 13 November.
+It found 14 top-level Governance commits across 69 files, five nested NEURONS
+commits, one Defi commit across 10 files, and two Institutional research commits.
+These facts are reported as development activity even though they did not meet
+the frozen methodology's requirements for a scoring-state transition.
+
 ## What the score measures
 
 The score aggregates capability states across Research, Requirements and Scope,

@@ -32,6 +32,28 @@ local allocation evidence processing. Institutional updated Human–AI research
 bibliographic records. These local foundations preserve frozen capability
 states.
 
+## Activity observed independently from score
+
+The expanded 14-day audit identified material work even though the score did
+not change:
+
+- Governance: 14 top-level commits, 69 changed files and 45 handoffs covering
+  administrative authority, NEURONS foundations, local Anvil, local Treasury
+  allocation and indexing/accounting evidence.
+- Governance/Neurons: 5 nested commits covering Native OFT foundations,
+  security documentation, deterministic build metadata and fail-closed verifier
+  hardening.
+- Defi: 1 commit changing 10 files across experimental contracts, database
+  schema, indexer implementation, runner and tests.
+- Institutional: 2 commits changing 7 Human–AI research and bibliography files.
+- Documentation, .github and .github-private: recurring reporting publications.
+- ACS and Trading: no versioned file changes in the 14-day window; validation
+  and blocker evidence were reassessed separately.
+
+This activity record is intentionally separate from the frozen capability-state
+calculation. `changedPrograms: []` means no accepted score-state transition,
+not an absence of work.
+
 The coordination validator reports 66 issues in 22 guides, treated as
 non-scoring quality defects. Documentation is a downstream score surface and
 does not provide scoring input. No production, financial, trading, treasury,
