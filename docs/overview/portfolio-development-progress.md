@@ -19,7 +19,7 @@ business_reviewers: ["Portfolio Documentation Reviewer"]
 security_reviewers: ["Security Reviewer"]
 approver: null
 created_date: "2026-09-26"
-last_updated: "2026-11-06"
+last_updated: "2026-11-13"
 last_reviewed: null
 review_cycle: "QUARTERLY"
 next_review: "2026-12-26"
@@ -57,10 +57,12 @@ validation record, and hashes are maintained in the local Axodus coordination
 workspace under `.instructions/portfolio_progress_*`. The Documentation
 Overview is a downstream reader and never a scoring input.
 
-The 6 November 2026 review generated a new repository-fingerprint manifest
-while preserving every capability state. Governance recorded local NEURONS
-implementation, artifact-verification, and same-host reproducibility evidence
-pending CTO risk and release decisions; the displayed portfolio, ACS, and
+The 13 November 2026 review generated a new repository-fingerprint manifest
+(`517dacaab12dc3ecb25296c57342e378d0420763f2b9ef328bf7c61c88d199be`)
+while preserving every capability state. A targeted re-evaluation of ACS and
+Trading confirmed that local prototypes, authority context, and paper
+validation scripts do not alter frozen v1 capability states while execution,
+treasury, and capital gates remain blocked; the displayed portfolio, ACS, and
 Trading values therefore remain unchanged.
 
 ## What the score measures
