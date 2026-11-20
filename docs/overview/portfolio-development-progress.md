@@ -19,7 +19,7 @@ business_reviewers: ["Portfolio Documentation Reviewer"]
 security_reviewers: ["Security Reviewer"]
 approver: null
 created_date: "2026-09-26"
-last_updated: "2026-11-13"
+last_updated: "2026-11-20"
 last_reviewed: null
 review_cycle: "QUARTERLY"
 next_review: "2026-12-26"
@@ -57,20 +57,19 @@ validation record, and hashes are maintained in the local Axodus coordination
 workspace under `.instructions/portfolio_progress_*`. The Documentation
 Overview is a downstream reader and never a scoring input.
 
-The 13 November 2026 review generated a new repository-fingerprint manifest
-(`517dacaab12dc3ecb25296c57342e378d0420763f2b9ef328bf7c61c88d199be`)
-while preserving every capability state. A targeted re-evaluation of ACS and
-Trading confirmed that local prototypes, authority context, and paper
-validation scripts do not alter frozen v1 capability states while execution,
-treasury, and capital gates remain blocked; the displayed portfolio, ACS, and
-Trading values therefore remain unchanged.
+The 20 November 2026 review generated repository-fingerprint manifest
+(`207ea8746b31512127520877fceb311aad511b730de5b58e098ada275ad310c0`) while preserving every capability state. The deterministic
+result remains 71.5633% internally / 71.6% displayed; ACS remains 61.8% and
+Trading 70.9%, with `changedPrograms: []`.
 
-The same review separately audited activity from 30 October through 13 November.
-It found 14 top-level Governance commits across 69 files, five nested NEURONS
-commits, one Defi commit across 10 files, and two Institutional research commits.
-These facts are reported as development activity even though they did not meet
-the frozen methodology's requirements for a scoring-state transition.
-
+The review separately audited activity from 6 through 20 November and the weekly
+period from 13 through 20 November. It observed BBA-Agency specification and RAG
+work, Defi and Governance local experiments, nested Neurons verifier hardening,
+six Institutional manuscript-revision commits, and three Trading DEV Futures P0
+commits. AxodusAPP dependency updates were present on refs outside checked-out
+`static`. Trading also retains two local untracked WLD Absorption specification
+files. These are activity findings, not score transitions; CRO and CTO reviews
+remain pending where applicable.
 ## What the score measures
 
 The score aggregates capability states across Research, Requirements and Scope,
