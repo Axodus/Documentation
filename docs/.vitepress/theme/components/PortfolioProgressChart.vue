@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import milestoneLedger from '../portfolio-milestones.json'
 
 type Nucleus = {
   name: string
@@ -30,6 +31,12 @@ const nuclei: Nucleus[] = [
 const selectedName = ref(nuclei[0].name)
 const average = '71.6'
 const selected = computed(() => nuclei.find((nucleus) => nucleus.name === selectedName.value) ?? nuclei[0])
+const programFilter = ref('')
+const visibleLimit = ref(6)
+const milestones = [...milestoneLedger.milestones].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
+const filterOptions = [...new Set([...nuclei.map(({ name }) => name), ...milestones.map(({ program }) => program)])].sort()
+const filteredMilestones = computed(() => milestones.filter(({ program }) => !programFilter.value || program === programFilter.value))
+const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date))
 </script>
 
 <template>
@@ -40,14 +47,45 @@ const selected = computed(() => nuclei.find((nucleus) => nucleus.name === select
         <h2 id="portfolio-progress-title">Portfolio development progress</h2>
       </div>
       <p>
-        The canonical v1 score is calculated from 15 equal-weight programs. Select
-        a program to inspect its score and readiness boundary.
+        Follow recent milestones below, and explore the accepted capability
+        baseline for each of the 15 scored programs.
       </p>
     </div>
 
+    <section class="portfolio-milestones" aria-labelledby="portfolio-milestones-title">
+      <div class="portfolio-milestones-header">
+        <div>
+          <h3 id="portfolio-milestones-title">Development milestones</h3>
+          <p>Evidence reviewed through <time :datetime="milestoneLedger.reviewedThrough">{{ formatDate(milestoneLedger.reviewedThrough) }}</time>.</p>
+        </div>
+        <label>
+          Show milestones for
+          <select v-model="programFilter" @change="visibleLimit = 6">
+            <option value="">All programs</option>
+            <option v-for="program in filterOptions" :key="program">{{ program }}</option>
+          </select>
+        </label>
+      </div>
+      <ol v-if="filteredMilestones.length" class="portfolio-milestones-list">
+        <li v-for="milestone in filteredMilestones.slice(0, visibleLimit)" :key="milestone.id">
+          <p class="portfolio-milestone-meta">
+            {{ milestone.program }} · {{ milestone.stage }} ·
+            <time :datetime="milestone.date">{{ formatDate(milestone.date) }}</time>
+          </p>
+          <h4>{{ milestone.title }}</h4>
+          <p>{{ milestone.outcome }}</p>
+          <p><strong>Next step.</strong> {{ milestone.next }}</p>
+          <a :href="milestone.source" :aria-label="`Evidence for ${milestone.title}`">View evidence</a>
+        </li>
+      </ol>
+      <p v-else role="status">No public milestones recorded for this program in the ledger.</p>
+      <button v-if="filteredMilestones.length > visibleLimit" class="portfolio-milestones-more" type="button" @click="visibleLimit += 6">Show older milestones</button>
+      <p class="portfolio-progress-note"><a href="/overview/portfolio-development-progress#how-development-milestones-are-tracked">How milestones are tracked</a></p>
+    </section>
+
     <div class="portfolio-progress-summary">
       <div>
-        <span>Canonical portfolio score</span>
+        <span>Accepted capability baseline</span>
         <strong>{{ average }}%</strong>
       </div>
       <p>
@@ -85,13 +123,71 @@ const selected = computed(() => nuclei.find((nucleus) => nucleus.name === select
     </div>
 
     <p class="portfolio-progress-note">
-      This chart displays the deterministic v1 development score derived from the
-      canonical manifest. The input manifest hash is
-      <code>9390d8c0</code> and the calculator output hash is
-      <code>3f5924c0</code>. The score does not measure production readiness,
-      financial authority, security certification, or live execution. No program
-      is production-authorized by this measurement.
-      <a href="/overview/portfolio-development-progress">Read the methodology and migration record</a>.
+      <a href="/overview/portfolio-development-progress">Read the v1 methodology and review record</a>.
     </p>
   </section>
 </template>
+
+<style scoped>
+.portfolio-milestones {
+  margin: 0 0 36px;
+  color: var(--vp-c-text-1);
+}
+
+.portfolio-milestones-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 12px;
+}
+
+.portfolio-milestones-header h3,
+.portfolio-milestones-list h4 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.portfolio-milestones-header label,
+.portfolio-milestones-header p,
+.portfolio-milestone-meta {
+  color: var(--vp-c-text-2);
+  font-size: 0.85rem;
+}
+
+.portfolio-milestones-header select,
+.portfolio-milestones-more {
+  padding: 5px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg-soft);
+}
+
+.portfolio-milestones-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio-milestones-list li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.portfolio-milestones-list p {
+  margin: 0;
+}
+
+.portfolio-milestones-more {
+  margin-top: 12px;
+  cursor: pointer;
+}
+</style>

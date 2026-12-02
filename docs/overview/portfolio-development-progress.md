@@ -4,7 +4,7 @@ document_id: "CORE-GDE-021"
 aliases: []
 document_type: "GUIDE"
 title: "Portfolio Development Progress"
-summary: "Explains the deterministic Axodus portfolio development baseline and its evidence boundaries."
+summary: "Explains how Axodus tracks development milestones and measures accepted portfolio capabilities."
 version: "1.0.0"
 publication_status: "DRAFT"
 document_state: "CURRENT"
@@ -19,7 +19,7 @@ business_reviewers: ["Portfolio Documentation Reviewer"]
 security_reviewers: ["Security Reviewer"]
 approver: null
 created_date: "2026-09-26"
-last_updated: "2026-11-20"
+last_updated: "2026-12-02"
 last_reviewed: null
 review_cycle: "QUARTERLY"
 next_review: "2026-12-26"
@@ -35,6 +35,44 @@ production_gate_impact: "PRESERVES_CLOSED"
 
 # Portfolio Development Progress
 
+## How development milestones are tracked
+
+The [development milestones on the home page](/#portfolio-milestones-title)
+show what changed in each program, the scope of the evidence, and what comes
+next. A milestone is a discrete result such as an agreed specification, a
+working component, a recorded validation, or a decision on a review. A single
+workstream can produce several milestones as it advances.
+
+| Stage | Evidence required |
+| --- | --- |
+| Defined | A versioned requirement, decision, or specification with a concrete scope. |
+| Implemented | Versioned working code, documentation, or another deliverable at the stated scope. |
+| Validated | A recorded result that identifies what was checked and in which environment. |
+| Under review | A submitted deliverable and a record of the applicable review still in progress. |
+| Accepted | A recorded acceptance decision from the responsible owner for the stated scope. |
+
+The daily review checks each program's plans, issues, pull requests, commits,
+handoffs, and validation records. For each qualifying result, the reviewer
+records a stable identifier, program, result or report date, stage, outcome, next step, and
+public evidence link. Use a permanent link to a commit or a dated decision for
+the change being described. Keep an outcome in the ledger once for each
+distinct transition, even if several changes or reports describe it. If later
+evidence corrects or supersedes a result, record the correction and link its
+source. Use commit volume and routine maintenance to find evidence during the
+review. Publish them as milestones only when they deliver a specific result.
+
+Public entries cite public evidence and use the scope stated in that evidence.
+Record gaps in source access and unpublished findings in internal reporting.
+The date on the home page is the cutoff for the latest published evidence
+review. An empty program view means the public ledger has no qualifying entry
+for that program. The ledger begins with selected November and December 2026
+results and expands with each published update.
+
+Milestones show direction and intermediate results alongside the v1 capability
+baseline. A milestone may inform a future v1 assessment when its evidence
+satisfies the criteria for an accepted capability in that method. The
+milestone ledger assigns no numeric points or completion estimates.
+
 ## Canonical baseline
 
 The deterministic development-progress methodology is adopted as canonical under
@@ -43,7 +81,7 @@ The historical 56.8% figure is retired as the current measurement and preserved
 solely for migration history. This score is a development evidence metric, not a
 production-readiness, financial-authority, or runtime execution claim.
 
-## Current portfolio development score
+## Last verified v1 capability score
 
 - **Portfolio**: **71.6%** (canonical internal: 71.5633%)
 - **ACS**: **61.8%** (canonical internal: 61.8000%)
@@ -70,6 +108,7 @@ commits. AxodusAPP dependency updates were present on refs outside checked-out
 `static`. Trading also retains two local untracked WLD Absorption specification
 files. These are activity findings, not score transitions; CRO and CTO reviews
 remain pending where applicable.
+
 ## What the score measures
 
 The score aggregates capability states across Research, Requirements and Scope,

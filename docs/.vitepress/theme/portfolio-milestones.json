@@ -1,0 +1,85 @@
+{
+  "reviewedThrough": "2026-12-02",
+  "milestones": [
+    {
+      "id": "institutional-labs-research-taxonomy",
+      "program": "Institutional",
+      "date": "2026-12-01",
+      "stage": "Defined",
+      "title": "Axodus Labs research domains defined",
+      "outcome": "The institutional taxonomy and claims register now define the scope of Axodus Labs and how research claims are recorded.",
+      "next": "Record individual research claims with their supporting evidence as the work develops.",
+      "source": "https://github.com/Axodus/Institutional/commit/a7b4f7091752abbe83c7411ec8023bfbdbea7998"
+    },
+    {
+      "id": "trading-offline-dev-baseline-qualification",
+      "program": "Trading",
+      "date": "2026-11-30",
+      "stage": "Validated",
+      "title": "Offline development runtime qualified",
+      "outcome": "The qualification record documents normal completion, failure handling, forced shutdown and cleanup in an isolated environment.",
+      "next": "Complete the commit review and archive the qualification evidence in approved durable storage.",
+      "source": "https://github.com/Axodus/Trading/commit/29643b5d9be82b3fd6cadbf6c20c6f11d0a61ee9"
+    },
+    {
+      "id": "trading-public-market-data-pilot-hardening",
+      "program": "Trading",
+      "date": "2026-11-22",
+      "stage": "Validated",
+      "title": "Public market data pilot hardened in development",
+      "outcome": "The development update added resource limits and recovery controls. The commit records a passing type check and 20 focused tests.",
+      "next": "Verify the exchange endpoint limits before any network capture.",
+      "source": "https://github.com/Axodus/Trading/commit/46b872690a9ca6c1ab56de4daf68a56458199bc7"
+    },
+    {
+      "id": "defi-local-allocation-evidence-experiment",
+      "program": "Defi",
+      "date": "2026-11-20",
+      "stage": "Implemented",
+      "title": "Local allocation evidence processing prototyped",
+      "outcome": "The public review records experimental processing of allocation evidence in a local workspace.",
+      "next": "Review the local results and define the criteria for the next validation pass.",
+      "source": "https://github.com/Axodus/.github/blob/9923b67f1c3b1090318702500885346a9d900fa5/WEEKLY_PORTFOLIO_REVIEW_2026-11-20.md#activity-during-the-review-period"
+    },
+    {
+      "id": "governance-local-allocation-accounting-experiment",
+      "program": "Governance",
+      "date": "2026-11-20",
+      "stage": "Implemented",
+      "title": "Allocation and accounting experiments recorded",
+      "outcome": "The public review records local allocation and accounting experiments and identifies a remaining dependency mapping defect.",
+      "next": "Resolve and verify the dependency mapping before extending the experiment.",
+      "source": "https://github.com/Axodus/.github/blob/9923b67f1c3b1090318702500885346a9d900fa5/WEEKLY_PORTFOLIO_REVIEW_2026-11-20.md#activity-during-the-review-period"
+    },
+    {
+      "id": "trading-wld-offline-validation-correction",
+      "program": "Trading",
+      "date": "2026-11-20",
+      "stage": "Validated",
+      "title": "WLD simulation correction validated offline",
+      "outcome": "The Trading handoff records an offline correction to the simulation and the passing regression checks for that change.",
+      "next": "Qualify the dataset and conduct independent evaluation on data held out from development.",
+      "source": "https://github.com/Axodus/Trading/commit/eb5f25400e360365532b49471fa5046af3f59c77"
+    },
+    {
+      "id": "bba-research-publishing-product-specification",
+      "program": "BBA-Agency",
+      "date": "2026-11-18",
+      "stage": "Defined",
+      "title": "Research and publishing workflow specified",
+      "outcome": "BBA Agency added the product specification to its reference corpus and documented the workflow and review responsibilities.",
+      "next": "Implement the workflow and prepare the operational templates.",
+      "source": "https://github.com/Axodus/BBA-Agency/commit/658f4c83fdad64668b1b485abb822bba1f597361"
+    },
+    {
+      "id": "institutional-human-ai-manuscript-validation-record",
+      "program": "Institutional",
+      "date": "2026-11-17",
+      "stage": "Under review",
+      "title": "Human–AI manuscript revision prepared for review",
+      "outcome": "The research team documented checks against the manuscript’s required principles and recorded the results for the revised candidate.",
+      "next": "Complete research leadership review before any publication decision.",
+      "source": "https://github.com/Axodus/Institutional/commit/0c7c522777033a2a7679c92927919b7ac5e15d84"
+    }
+  ]
+}
