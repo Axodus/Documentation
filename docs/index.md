@@ -50,6 +50,7 @@ production_gate_impact: "PRESERVES_CLOSED"
 
 <nav class="ux-home-actions" aria-label="Primary documentation paths">
   <a class="ux-action ux-action-primary" href="/overview/ecosystem-overview">Start with Axodus <span aria-hidden="true">&#8599;</span></a>
+  <a class="ux-action" href="#portfolio-progress-title">View Portfolio Progress</a>
   <a class="ux-action" href="/overview/cross-core-architecture">Explore Architecture</a>
   <a class="ux-action" href="/overview/execution-model">Understand Execution</a>
   <a class="ux-action" href="/overview/documentation-status">View Documentation Status</a>

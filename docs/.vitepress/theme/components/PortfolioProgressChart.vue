@@ -47,41 +47,10 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
         <h2 id="portfolio-progress-title">Portfolio development progress</h2>
       </div>
       <p>
-        Follow recent milestones below, and explore the accepted capability
-        baseline for each of the 15 scored programs.
+        Explore the accepted capability baseline for each of the 15 scored programs
+        and see the latest milestones below.
       </p>
     </div>
-
-    <section class="portfolio-milestones" aria-labelledby="portfolio-milestones-title">
-      <div class="portfolio-milestones-header">
-        <div>
-          <h3 id="portfolio-milestones-title">Development milestones</h3>
-          <p>Evidence reviewed through <time :datetime="milestoneLedger.reviewedThrough">{{ formatDate(milestoneLedger.reviewedThrough) }}</time>.</p>
-        </div>
-        <label>
-          Show milestones for
-          <select v-model="programFilter" @change="visibleLimit = 6">
-            <option value="">All programs</option>
-            <option v-for="program in filterOptions" :key="program">{{ program }}</option>
-          </select>
-        </label>
-      </div>
-      <ol v-if="filteredMilestones.length" class="portfolio-milestones-list">
-        <li v-for="milestone in filteredMilestones.slice(0, visibleLimit)" :key="milestone.id">
-          <p class="portfolio-milestone-meta">
-            {{ milestone.program }} · {{ milestone.stage }} ·
-            <time :datetime="milestone.date">{{ formatDate(milestone.date) }}</time>
-          </p>
-          <h4>{{ milestone.title }}</h4>
-          <p>{{ milestone.outcome }}</p>
-          <p><strong>Next step.</strong> {{ milestone.next }}</p>
-          <a :href="milestone.source" :aria-label="`Evidence for ${milestone.title}`">View evidence</a>
-        </li>
-      </ol>
-      <p v-else role="status">No public milestones recorded for this program in the ledger.</p>
-      <button v-if="filteredMilestones.length > visibleLimit" class="portfolio-milestones-more" type="button" @click="visibleLimit += 6">Show older milestones</button>
-      <p class="portfolio-progress-note"><a href="/overview/portfolio-development-progress#how-development-milestones-are-tracked">How milestones are tracked</a></p>
-    </section>
 
     <div class="portfolio-progress-summary">
       <div>
@@ -125,12 +94,48 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     <p class="portfolio-progress-note">
       <a href="/overview/portfolio-development-progress">Read the v1 methodology and review record</a>.
     </p>
+
+    <section class="portfolio-milestones" aria-labelledby="portfolio-milestones-title">
+      <div class="portfolio-milestones-header">
+        <div>
+          <h3 id="portfolio-milestones-title">Development milestones</h3>
+          <p>Evidence reviewed through <time :datetime="milestoneLedger.reviewedThrough">{{ formatDate(milestoneLedger.reviewedThrough) }}</time>.</p>
+        </div>
+        <label>
+          Show milestones for
+          <select v-model="programFilter" @change="visibleLimit = 6">
+            <option value="">All programs</option>
+            <option v-for="program in filterOptions" :key="program">{{ program }}</option>
+          </select>
+        </label>
+      </div>
+      <ol v-if="filteredMilestones.length" class="portfolio-milestones-list">
+        <li v-for="milestone in filteredMilestones.slice(0, visibleLimit)" :key="milestone.id">
+          <p class="portfolio-milestone-meta">
+            {{ milestone.program }} · {{ milestone.stage }} ·
+            <time :datetime="milestone.date">{{ formatDate(milestone.date) }}</time>
+          </p>
+          <h4>{{ milestone.title }}</h4>
+          <p>{{ milestone.outcome }}</p>
+          <p><strong>Next step.</strong> {{ milestone.next }}</p>
+          <a :href="milestone.source" :aria-label="`Evidence for ${milestone.title}`">View evidence</a>
+        </li>
+      </ol>
+      <p v-else role="status">No public milestones recorded for this program in the ledger.</p>
+      <button v-if="filteredMilestones.length > visibleLimit" class="portfolio-milestones-more" type="button" @click="visibleLimit += 6">Show older milestones</button>
+      <p class="portfolio-progress-note"><a href="/overview/portfolio-development-progress#how-development-milestones-are-tracked">How milestones are tracked</a></p>
+    </section>
   </section>
 </template>
 
 <style scoped>
+#portfolio-progress-title,
+#portfolio-milestones-title {
+  scroll-margin-top: calc(var(--vp-nav-height) + 1rem);
+}
+
 .portfolio-milestones {
-  margin: 0 0 36px;
+  margin-top: 36px;
   color: var(--vp-c-text-1);
 }
 
