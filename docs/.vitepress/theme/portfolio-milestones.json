@@ -1,6 +1,16 @@
 {
-  "reviewedThrough": "2026-12-02",
+  "reviewedThrough": "2026-12-04",
   "milestones": [
+    {
+      "id": "acs-model-routing-test-configuration",
+      "program": "ACS",
+      "date": "2026-12-03",
+      "stage": "Defined",
+      "title": "Routing model test configuration defined",
+      "outcome": "ACS versioned a model configuration for classifying requests by program and recording whether governance review is required. The same change records the model export metadata.",
+      "next": "Make the referenced model artifact available in the test environment and record the results of a reproducible classification run.",
+      "source": "https://github.com/Axodus/ACS/commit/4c7d02c5d19516463d3093e96a6022bded972c18"
+    },
     {
       "id": "institutional-labs-research-taxonomy",
       "program": "Institutional",
