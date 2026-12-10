@@ -1,5 +1,5 @@
 {
-  "reviewedThrough": "2026-12-09",
+  "reviewedThrough": "2026-12-10",
   "milestones": [
     {
       "id": "trading-sentinel-m30-verified-dev-snapshot",
@@ -7,9 +7,9 @@
       "date": "2026-12-08",
       "stage": "Validated",
       "title": "Sentinel M30 DEV snapshot preserved",
-      "outcome": "Trading versioned the tested read-only development package. The snapshot records offline checks for expanding coverage to 517 pairs, retaining earlier rounds, and publishing consistent results from manual and scheduled actions.",
+      "outcome": "Trading merged the versioned read-only development snapshot into dev on 9 December. The snapshot records offline checks for expanding coverage to 517 pairs, retaining earlier rounds, and publishing consistent results from manual and scheduled actions.",
       "next": "Verify and document the first live market-data close after the persistence fix, within the existing read-only DEV scope.",
-      "source": "https://github.com/Axodus/Trading/blob/5e66f7a9bfdf0dc18cd5a34d62257ae8cad116b6/trading-core/releases/sentinel-m30-dev-20261208/README.md"
+      "source": "https://github.com/Axodus/Trading/pull/3"
     },
     {
       "id": "acs-model-routing-test-configuration",
