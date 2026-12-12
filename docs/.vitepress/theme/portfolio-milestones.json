@@ -1,6 +1,16 @@
 {
-  "reviewedThrough": "2026-12-10",
+  "reviewedThrough": "2026-12-12",
   "milestones": [
+    {
+      "id": "trading-sentinel-manual-m30-analysis-dev-package",
+      "program": "Trading",
+      "date": "2026-12-12",
+      "stage": "Implemented",
+      "title": "Sentinel manual M30 analysis packaged for DEV",
+      "outcome": "A repeatable release package now contains the manual M30 analysis successor, installer, runbook, hashes, and fixture-based verification suites. The implementation is on an unmerged feature branch; its documented checks use fixtures and do not establish real systemd activation or market-data operation.",
+      "next": "Rebuild and verify against the exact pinned Watchdog Continuous R1 archive, complete review, and merge to DEV before operator-side DEV acceptance. Production remains subject to its separate authorization.",
+      "source": "https://github.com/Axodus/Trading/commit/c193992cf6dd4d3255a71a305852ad5d8ade85cb"
+    },
     {
       "id": "trading-sentinel-m30-verified-dev-snapshot",
       "program": "Trading",
