@@ -1,15 +1,45 @@
 {
-  "reviewedThrough": "2026-12-12",
+  "reviewedThrough": "2026-12-13",
   "milestones": [
+    {
+      "id": "sentinel-r1-product-repository-migration",
+      "program": "Sentinel",
+      "date": "2026-12-13",
+      "stage": "Implemented",
+      "title": "Sentinel R1 product migrated into its repository",
+      "outcome": "The merged migration establishes a public Sentinel repository for the read-only market-monitoring product, its Compass variants, runbooks, provenance, fixture-based launch, and release tooling. A Vercel preview was created for review; the migration does not claim production deployment or live market operation.",
+      "next": "Complete the documented independent fixture and release verification, review the hosted dashboard's disabled-feed and storage gates, and keep any deployment or data publication under its separate authorization.",
+      "source": "https://github.com/Axodus/Sentinel/pull/1"
+    },
+    {
+      "id": "trading-slm-phase2-synthetic-review-tooling",
+      "program": "Trading",
+      "date": "2026-12-12",
+      "stage": "Validated",
+      "title": "Synthetic Phase 2 review tooling published",
+      "outcome": "Trading merged an offline source package that generates 450 synthetic training rows, 50 evaluation rows, and 25 synthetic canaries. The pull request reports 38 passing scoped tests and a disposable-directory build and validation smoke. Training, model inference, tokenization measurement, and host activation were outside scope.",
+      "next": "Resolve the outstanding source and prompt decisions before any training release; independently review content and run a separately authorized model comparison.",
+      "source": "https://github.com/Axodus/Trading/pull/5"
+    },
+    {
+      "id": "acs-slm-inference-infrastructure-qualification-guides",
+      "program": "ACS",
+      "date": "2026-12-12",
+      "stage": "Defined",
+      "title": "ACS SLM infrastructure qualification path documented",
+      "outcome": "ACS merged five draft guides covering inference platforms, serving and Multi-LoRA, the existing API boundary, and security and validation controls. The guides remain PRE_RC_NON_PRODUCTION; their validation was static documentation review, not runtime or GPU qualification.",
+      "next": "For a future qualification, pin one model and route, then measure latency, memory, schema conformance, evidence quality, and isolation on synthetic cases before architecture review.",
+      "source": "https://github.com/Axodus/ACS/pull/3"
+    },
     {
       "id": "trading-sentinel-manual-m30-analysis-dev-package",
       "program": "Trading",
       "date": "2026-12-12",
-      "stage": "Implemented",
+      "stage": "Validated",
       "title": "Sentinel manual M30 analysis packaged for DEV",
-      "outcome": "A repeatable release package now contains the manual M30 analysis successor, installer, runbook, hashes, and fixture-based verification suites. The implementation is on an unmerged feature branch; its documented checks use fixtures and do not establish real systemd activation or market-data operation.",
-      "next": "Rebuild and verify against the exact pinned Watchdog Continuous R1 archive, complete review, and merge to DEV before operator-side DEV acceptance. Production remains subject to its separate authorization.",
-      "source": "https://github.com/Axodus/Trading/commit/c193992cf6dd4d3255a71a305852ad5d8ade85cb"
+      "outcome": "Trading merged the repeatable manual M30 analysis successor, installer, runbook, and fixture-based verification suites into dev. The pull request reports five HTTP/runtime and eight installer tests passed with simulated systemd, DNS, and market responses. This does not establish host activation or live market-data operation.",
+      "next": "Use the now-published pinned Watchdog Continuous R1 source archive to complete operator-side DEV verification and observe a real closed M30 within the existing read-only scope. Production remains separately gated.",
+      "source": "https://github.com/Axodus/Trading/pull/4"
     },
     {
       "id": "trading-sentinel-m30-verified-dev-snapshot",
