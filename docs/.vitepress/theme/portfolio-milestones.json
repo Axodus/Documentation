@@ -1,6 +1,26 @@
 {
-  "reviewedThrough": "2026-12-13",
+  "reviewedThrough": "2026-12-14",
   "milestones": [
+    {
+      "id": "sentinel-m30-synthetic-compass-shadow-replay",
+      "program": "Sentinel",
+      "date": "2026-12-13",
+      "stage": "Validated",
+      "title": "Synthetic M30 Compass shadow replay reached parity",
+      "outcome": "A public feature branch records a synthetic replay in which 42/42 Compass rows matched the unchanged REST reference. At a synthetic M30 rollover, the evidence tap reused 42 existing Sentinel bars, made zero additional reads, and matched all 42 repair-path decisions. This does not validate a live M30 scanner or production route.",
+      "next": "Submit the candidate for review, then validate the collector handoff, metered bootstrap, and per-symbol receipt timing in an authorized DEV integration before claiming live M30 parity.",
+      "source": "https://github.com/Axodus/Sentinel/commit/d2a08b1d96265cdb9e90c29e1e8387919a21a5b8"
+    },
+    {
+      "id": "sentinel-m5-public-websocket-delivery-probe",
+      "program": "Sentinel",
+      "date": "2026-12-13",
+      "stage": "Validated",
+      "title": "Read-only M5 delivery measured over three closes",
+      "outcome": "A finite public WebSocket probe accepted 17 of 18 eligible instruments and delivered 17/17 final M5 frames at each of three closes; all 51 frames reached an isolated browser. It recorded zero invalid or duplicate finals and zero REST requests. This measures delivery and rendering only, not Compass classification or incoming-round eligibility.",
+      "next": "Review the public branch and add current M30 receipt and eligibility evidence before any integrated shadow claim; retain the read-only boundary.",
+      "source": "https://github.com/Axodus/Sentinel/commit/d2a08b1d96265cdb9e90c29e1e8387919a21a5b8"
+    },
     {
       "id": "sentinel-r1-product-repository-migration",
       "program": "Sentinel",
