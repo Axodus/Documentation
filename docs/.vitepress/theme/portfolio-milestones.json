@@ -1,6 +1,26 @@
 {
-  "reviewedThrough": "2026-12-14",
+  "reviewedThrough": "2026-12-15",
   "milestones": [
+    {
+      "id": "sentinel-m30-compass-integrated-offline-rehearsal",
+      "program": "Sentinel",
+      "date": "2026-12-14",
+      "stage": "Implemented",
+      "title": "Integrated M30 and Compass offline rehearsal tooling added",
+      "outcome": "The public shadow branch adds a sealed rehearsal builder and an integrated fixture covering the M30 store, warmed M5 Compass evaluation, partial depth, and dashboard event delivery. A protected prior-close projection and scoped preflight are also implemented. The documented preflight is not a live trial or a host installation.",
+      "next": "Review the offline package and verify the exact candidate and protected scope before any separately authorized host trial.",
+      "source": "https://github.com/Axodus/Sentinel/commit/3b5be5051869c5c60aeafeb6e5bb12054f1984fc"
+    },
+    {
+      "id": "sentinel-bounded-integrated-live-session-prototype",
+      "program": "Sentinel",
+      "date": "2026-12-14",
+      "stage": "Implemented",
+      "title": "Bounded integrated market session prototype added",
+      "outcome": "The public shadow branch implements a disposable session prototype with bounded stream shards, explicit market and depth routes, and a shared broker for history warmup. Its scope is a candidate implementation; live exchange transit, host authority and end-to-end M30 decisions remain unverified.",
+      "next": "Review the candidate and obtain separate authorization for a bounded DEV integration that measures actual receipt and dashboard correlation.",
+      "source": "https://github.com/Axodus/Sentinel/commit/0eccf49fe676910a988c9de22eea8f8a2d0f720a"
+    },
     {
       "id": "sentinel-m30-synthetic-compass-shadow-replay",
       "program": "Sentinel",
