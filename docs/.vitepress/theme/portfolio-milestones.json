@@ -1,6 +1,56 @@
 {
-  "reviewedThrough": "2026-12-15",
+  "reviewedThrough": "2026-12-17",
   "milestones": [
+    {
+      "id": "sentinel-v3-portable-dev-release",
+      "program": "Sentinel",
+      "date": "2026-12-16",
+      "stage": "Implemented",
+      "title": "Portable Sentinel V3 DEV package merged",
+      "outcome": "The merged package provides a deterministic builder and local installer. The PR reports byte-identical rebuild and disposable synthetic HTTP, hash rejection, state preservation and rollback checks. Host service installation and market access were excluded.",
+      "next": "Review host authority and restricted policy separately before operational acceptance.",
+      "source": "https://github.com/Axodus/Sentinel/pull/2"
+    },
+    {
+      "id": "sentinel-m5-shadow-merge",
+      "program": "Sentinel",
+      "date": "2026-12-16",
+      "stage": "Implemented",
+      "title": "M5 Compass shadow merged",
+      "outcome": "The M5 shadow branch was merged into the product repository. Earlier delivery measurements remain scoped to the recorded finite probe.",
+      "next": "Verify current classifications on an authorized DEV close.",
+      "source": "https://github.com/Axodus/Sentinel/pull/4"
+    },
+    {
+      "id": "sentinel-m30-shadow-merge",
+      "program": "Sentinel",
+      "date": "2026-12-16",
+      "stage": "Implemented",
+      "title": "M30 shadow tooling merged",
+      "outcome": "The M30 shadow branch was merged, including the isolated rehearsal and bounded session prototype. The merge does not establish live M30 parity.",
+      "next": "Review integrated receipt and dashboard evidence in an authorized DEV session.",
+      "source": "https://github.com/Axodus/Sentinel/pull/5"
+    },
+    {
+      "id": "sentinel-paper-m1-gated-relay",
+      "program": "Sentinel",
+      "date": "2026-12-16",
+      "stage": "Implemented",
+      "title": "Gated PAPER_M1 relay merged",
+      "outcome": "The shared gateway now has a disabled by default M1 paper relay with a bounded budget and expiry. Offline verification uses simulated service management and intercepted transport.",
+      "next": "Obtain separate owner authorization before any six-hour paper arm.",
+      "source": "https://github.com/Axodus/Sentinel/pull/6"
+    },
+    {
+      "id": "trading-compass-paired-paper-consumer",
+      "program": "Trading",
+      "date": "2026-12-16",
+      "stage": "Implemented",
+      "title": "Paired Compass paper consumer merged",
+      "outcome": "Trading merged the paired Microtrend paper consumer and offline Core fixture. The versioned guide states no six-hour run started; the fixture uses disposable containers without network or PostgreSQL.",
+      "next": "Wait for separate Sentinel arming authority and verify a current joined sample before measuring.",
+      "source": "https://github.com/Axodus/Trading/pull/6"
+    },
     {
       "id": "sentinel-m30-compass-integrated-offline-rehearsal",
       "program": "Sentinel",
