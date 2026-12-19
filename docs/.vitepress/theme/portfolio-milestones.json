@@ -1,6 +1,16 @@
 {
-  "reviewedThrough": "2026-12-17",
+  "reviewedThrough": "2026-12-19",
   "milestones": [
+    {
+      "id": "trading-white-rabbit-readonly-m30-qualification",
+      "program": "Trading",
+      "date": "2026-12-17",
+      "stage": "Validated",
+      "title": "White Rabbit read-only qualification recovered",
+      "outcome": "Trading merged a scoped reconstruction of the opt-in M30 qualification reader and DEV endpoint. The PR reports one focused test and syntax and diff checks passed. The endpoint denies entry; no live service, market access or paper session was tested.",
+      "next": "Review the separately authorized read-only projection before any DEV qualification. Keep execution disabled.",
+      "source": "https://github.com/Axodus/Trading/pull/7"
+    },
     {
       "id": "sentinel-v3-portable-dev-release",
       "program": "Sentinel",
