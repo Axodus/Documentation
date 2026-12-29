@@ -1,6 +1,36 @@
 {
-  "reviewedThrough": "2026-12-22",
+  "reviewedThrough": "2026-12-28",
   "milestones": [
+    {
+      "id": "labs-quant-studio-dashboard-integration",
+      "program": "Labs",
+      "date": "2026-12-28",
+      "stage": "Implemented",
+      "title": "Quant Lab Studio DEV workflow and Dashboard entry implemented",
+      "outcome": "Public feature branches add a shared research interface for synthetic studies, trial inspection and replay, and a local Dashboard entry for the Studio. The commits establish the implementation, not a deployed service or completed historical strategy validation.",
+      "next": "Verify the intended DEV baseline and saved-study retrieval in the browser.",
+      "source": "https://github.com/Axodus/dashboard/commit/17706bc4d28cbeda58eaf01e49e23c68760c5282"
+    },
+    {
+      "id": "trading-profile-watch-offline-repro",
+      "program": "Trading",
+      "date": "2026-12-28",
+      "stage": "Validated",
+      "title": "Profile Watch offline suites reproduced",
+      "outcome": "The merged recovery adds a pinned runner for the recovered Profile Watch sources. The pull request reports 12/12 end-to-end and 25/25 integrated fixture tests passing, including reproduction from clean Git exports. The results are offline only.",
+      "next": "Review the recovered artifacts and qualify the target runtime separately before operational acceptance.",
+      "source": "https://github.com/Axodus/Trading/pull/10"
+    },
+    {
+      "id": "trading-profile-watch-three-close-restoration",
+      "program": "Trading",
+      "date": "2026-12-28",
+      "stage": "Implemented",
+      "title": "Sealed Profile Watch Three-Close candidate restored",
+      "outcome": "The merge restores files from the sealed candidate with matching archive and file hashes. The archived record reports 2/2 simulated three-close tests; recovery did not rerun them or perform a host installation.",
+      "next": "Review the restored candidate and its archived evidence before any separately authorized runtime validation.",
+      "source": "https://github.com/Axodus/Trading/pull/11"
+    },
     {
       "id": "sentinel-portable-docker-linux-x86-64",
       "program": "Sentinel",
