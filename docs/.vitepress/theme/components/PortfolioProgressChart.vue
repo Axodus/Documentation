@@ -47,24 +47,25 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
         <h2 id="portfolio-progress-title">Portfolio development progress</h2>
       </div>
       <p>
-        Explore the accepted capability baseline for each of the 15 scored programs
-        and see the latest milestones below.
+        The chart shows the historical v1 baseline for 15 programs.
+        Milestones below continue to be updated independently.
       </p>
     </div>
 
     <div class="portfolio-progress-summary">
       <div>
-        <span>Accepted capability baseline</span>
+        <span>Historical v1 baseline</span>
         <strong>{{ average }}%</strong>
       </div>
       <p>
         Methodology: <code>axodus-portfolio-development-progress/v1</code>.
-        Canonical baseline: <time datetime="2026-09-26">26 September 2026</time>.
+        Last documented assessment: <time datetime="2026-11-20">20 November 2026</time>.
+        Reassessment is blocked because the canonical source is currently unavailable.
       </p>
       <p>15 programs, equal exact weight <code>1/15</code>; Institutional is included.</p>
     </div>
 
-    <div class="portfolio-progress-grid" aria-label="Canonical development score by program">
+    <div class="portfolio-progress-grid" aria-label="Historical v1 score by program">
       <button
         v-for="nucleus in nuclei"
         :key="nucleus.name"
@@ -72,7 +73,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
         :class="{ 'is-selected': nucleus.name === selectedName }"
         type="button"
         :aria-pressed="nucleus.name === selectedName"
-        :aria-label="`${nucleus.name}: ${nucleus.score}% canonical development score. Select for details.`"
+        :aria-label="`${nucleus.name}: ${nucleus.score}% historical v1 score. Select for details.`"
         @click="selectedName = nucleus.name"
       >
         <span class="portfolio-progress-name">{{ nucleus.name }}</span>
@@ -84,10 +85,10 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     </div>
 
     <div class="portfolio-progress-detail" aria-live="polite">
-      <p><strong>{{ selected.name }}</strong> · {{ selected.internalScore }} canonical development score</p>
+      <p><strong>{{ selected.name }}</strong> · {{ selected.internalScore }} historical v1 score</p>
       <dl>
-        <div><dt>Readiness state</dt><dd>{{ selected.readiness }}</dd></div>
-        <div><dt>Authority boundary</dt><dd>{{ selected.boundary }}</dd></div>
+        <div><dt>Readiness at assessment</dt><dd>{{ selected.readiness }}</dd></div>
+        <div><dt>Authority boundary at assessment</dt><dd>{{ selected.boundary }}</dd></div>
       </dl>
     </div>
 

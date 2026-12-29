@@ -81,7 +81,11 @@ The historical 56.8% figure is retired as the current measurement and preserved
 solely for migration history. This score is a development evidence metric, not a
 production-readiness, financial-authority, or runtime execution claim.
 
-## Last verified v1 capability score
+## Historical v1 baseline
+
+The last documented assessment was on 20 November 2026. Reassessment is
+blocked because the canonical source is currently unavailable. Milestones
+continue to be updated independently of the score.
 
 - **Portfolio**: **71.6%** (canonical internal: 71.5633%)
 - **ACS**: **61.8%** (canonical internal: 61.8000%)
@@ -90,15 +94,8 @@ production-readiness, financial-authority, or runtime execution claim.
 - Canonical scoring population: 15 nuclei at equal exact weight `1/15`.
 - Institutional remains included in the population.
 
-The complete generated matrix, ACS and Trading traces, migration comparison,
-validation record, and hashes are maintained in the local Axodus coordination
-workspace under `.instructions/portfolio_progress_*`. The Documentation
-Overview is a downstream reader and never a scoring input.
-
-The 20 November 2026 review generated repository-fingerprint manifest
-(`207ea8746b31512127520877fceb311aad511b730de5b58e098ada275ad310c0`) while preserving every capability state. The deterministic
-result remains 71.5633% internally / 71.6% displayed; ACS remains 61.8% and
-Trading 70.9%, with `changedPrograms: []`.
+The 20 November review recorded unchanged capability states
+(`changedPrograms: []`).
 
 The review separately audited activity from 6 through 20 November and the weekly
 period from 13 through 20 November. It observed BBA-Agency specification and RAG
@@ -127,7 +124,7 @@ implementation or integration progress.
 
 The manifest records repository revisions, worktree fingerprints, capability
 states, evidence paths and hashes, blockers, methodology hash, and input-manifest
-hash. Reproduction does not require an LLM or network access.
+hash. With the original inputs and calculator, reproduction can run offline.
 
 All 18 repositories were inspected. AgentsAI, `.github`, and `.github-private`
 provide coordination or supporting evidence and have no standalone program
