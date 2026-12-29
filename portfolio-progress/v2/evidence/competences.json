@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "frozen": false,
+  "mode": "SYNTHETIC_DEV",
+  "competences": [
+    {
+      "id": "fixture-review",
+      "signer": "fixture-reviewer",
+      "criteria": [
+        "demo.public",
+        "demo.restricted"
+      ]
+    }
+  ]
+}
