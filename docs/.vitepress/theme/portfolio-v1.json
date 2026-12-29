@@ -1,0 +1,111 @@
+{
+  "average": "71.6",
+  "date": "2026-11-20",
+  "nuclei": [
+    {
+      "name": "Core",
+      "score": 72.3,
+      "internalScore": "72.2500%",
+      "readiness": "PRE_RC_NON_PRODUCTION",
+      "boundary": "Non-production / execution gated"
+    },
+    {
+      "name": "Governance",
+      "score": 72.3,
+      "internalScore": "72.2500%",
+      "readiness": "HOLD_NO_MUTATION_AUTHORITY",
+      "boundary": "Execution gated / no mutation authority"
+    },
+    {
+      "name": "Documentation",
+      "score": 79.3,
+      "internalScore": "79.2500%",
+      "readiness": "ACTIVE_PLATFORM_RELEASE_GATED",
+      "boundary": "Publication and release gated"
+    },
+    {
+      "name": "Dex",
+      "score": 74.8,
+      "internalScore": "74.7500%",
+      "readiness": "READ_ONLY_PROVIDER_RELIABILITY_READY",
+      "boundary": "Read-only / execution gated"
+    },
+    {
+      "name": "Defi",
+      "score": 67.5,
+      "internalScore": "67.5000%",
+      "readiness": "CONSOLIDATED_NON_PRODUCTION_GATED",
+      "boundary": "Financial gates closed"
+    },
+    {
+      "name": "AxodusAPP",
+      "score": 79.3,
+      "internalScore": "79.2500%",
+      "readiness": "PORTFOLIO_INTELLIGENCE_HUB_NON_PRODUCTION",
+      "boundary": "Non-production / execution gated"
+    },
+    {
+      "name": "Business",
+      "score": 74.8,
+      "internalScore": "74.7500%",
+      "readiness": "CONSOLIDATED_NON_EXECUTIVE",
+      "boundary": "Non-executive"
+    },
+    {
+      "name": "Marketplace",
+      "score": 68.8,
+      "internalScore": "68.7500%",
+      "readiness": "CONSOLIDATED_WITH_VALIDATION_REGRESSION",
+      "boundary": "Non-production / settlement gated"
+    },
+    {
+      "name": "Academy",
+      "score": 62.8,
+      "internalScore": "62.7500%",
+      "readiness": "INSTITUTIONAL_SITE_NON_PRODUCTION",
+      "boundary": "Non-production / integration gated"
+    },
+    {
+      "name": "Mining",
+      "score": 79.3,
+      "internalScore": "79.2500%",
+      "readiness": "COMPLETE_NON_PRODUCTION",
+      "boundary": "No production authority / payout gated"
+    },
+    {
+      "name": "ACS",
+      "score": 61.8,
+      "internalScore": "61.8000%",
+      "readiness": "PAUSED_NO_MUTATION_AUTHORITY",
+      "boundary": "No mutation authority / execution gated"
+    },
+    {
+      "name": "Trading",
+      "score": 70.9,
+      "internalScore": "70.9000%",
+      "readiness": "CORE_COMPLETE_REAL_CAPITAL_BLOCKED",
+      "boundary": "Non-production / real-capital blocked"
+    },
+    {
+      "name": "BBA-Agency",
+      "score": 67.5,
+      "internalScore": "67.5000%",
+      "readiness": "MOCK_LOCAL_PREPARATION",
+      "boundary": "Non-production"
+    },
+    {
+      "name": "Lottery",
+      "score": 67.5,
+      "internalScore": "67.5000%",
+      "readiness": "MOCK_LOCAL_RECOVERY",
+      "boundary": "High risk / non-production"
+    },
+    {
+      "name": "Institutional",
+      "score": 75.0,
+      "internalScore": "75.0000%",
+      "readiness": "EDITORIAL_FOUNDATION_EXTERNAL_RELEASE_BLOCKED",
+      "boundary": "External publication blocked"
+    }
+  ]
+}

@@ -41,6 +41,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify portfolio progress V2 DEV
+        run: |
+          node portfolio-progress/v2/verify.mjs
+          node --test portfolio-progress/v2/verify.test.mjs
+
       - name: Validate documentation
         run: pnpm docs:validate -- --summary
 

@@ -2,34 +2,11 @@
 import { computed, ref } from 'vue'
 import milestoneLedger from '../portfolio-milestones.json'
 
-type Nucleus = {
-  name: string
-  score: number
-  internalScore: string
-  readiness: string
-  boundary: string
-}
+import { chart } from '../portfolio-chart.mjs'
 
-const nuclei: Nucleus[] = [
-  { name: 'Core', score: 72.3, internalScore: '72.2500%', readiness: 'PRE_RC_NON_PRODUCTION', boundary: 'Non-production / execution gated' },
-  { name: 'Governance', score: 72.3, internalScore: '72.2500%', readiness: 'HOLD_NO_MUTATION_AUTHORITY', boundary: 'Execution gated / no mutation authority' },
-  { name: 'Documentation', score: 79.3, internalScore: '79.2500%', readiness: 'ACTIVE_PLATFORM_RELEASE_GATED', boundary: 'Publication and release gated' },
-  { name: 'Dex', score: 74.8, internalScore: '74.7500%', readiness: 'READ_ONLY_PROVIDER_RELIABILITY_READY', boundary: 'Read-only / execution gated' },
-  { name: 'Defi', score: 67.5, internalScore: '67.5000%', readiness: 'CONSOLIDATED_NON_PRODUCTION_GATED', boundary: 'Financial gates closed' },
-  { name: 'AxodusAPP', score: 79.3, internalScore: '79.2500%', readiness: 'PORTFOLIO_INTELLIGENCE_HUB_NON_PRODUCTION', boundary: 'Non-production / execution gated' },
-  { name: 'Business', score: 74.8, internalScore: '74.7500%', readiness: 'CONSOLIDATED_NON_EXECUTIVE', boundary: 'Non-executive' },
-  { name: 'Marketplace', score: 68.8, internalScore: '68.7500%', readiness: 'CONSOLIDATED_WITH_VALIDATION_REGRESSION', boundary: 'Non-production / settlement gated' },
-  { name: 'Academy', score: 62.8, internalScore: '62.7500%', readiness: 'INSTITUTIONAL_SITE_NON_PRODUCTION', boundary: 'Non-production / integration gated' },
-  { name: 'Mining', score: 79.3, internalScore: '79.2500%', readiness: 'COMPLETE_NON_PRODUCTION', boundary: 'No production authority / payout gated' },
-  { name: 'ACS', score: 61.8, internalScore: '61.8000%', readiness: 'PAUSED_NO_MUTATION_AUTHORITY', boundary: 'No mutation authority / execution gated' },
-  { name: 'Trading', score: 70.9, internalScore: '70.9000%', readiness: 'CORE_COMPLETE_REAL_CAPITAL_BLOCKED', boundary: 'Non-production / real-capital blocked' },
-  { name: 'BBA-Agency', score: 67.5, internalScore: '67.5000%', readiness: 'MOCK_LOCAL_PREPARATION', boundary: 'Non-production' },
-  { name: 'Lottery', score: 67.5, internalScore: '67.5000%', readiness: 'MOCK_LOCAL_RECOVERY', boundary: 'High risk / non-production' },
-  { name: 'Institutional', score: 75.0, internalScore: '75.0000%', readiness: 'EDITORIAL_FOUNDATION_EXTERNAL_RELEASE_BLOCKED', boundary: 'External publication blocked' }
-]
-
+const { nuclei, average, date, version } = chart()
+const label = version === 'v1' ? 'Historical v1' : version
 const selectedName = ref(nuclei[0].name)
-const average = '71.6'
 const selected = computed(() => nuclei.find((nucleus) => nucleus.name === selectedName.value) ?? nuclei[0])
 const programFilter = ref('')
 const visibleLimit = ref(6)
@@ -47,25 +24,25 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
         <h2 id="portfolio-progress-title">Portfolio development progress</h2>
       </div>
       <p>
-        The chart shows the historical v1 baseline for 15 programs.
+        The chart shows the {{ label }} baseline for {{ nuclei.length }} programs.
         Milestones below continue to be updated independently.
       </p>
     </div>
 
     <div class="portfolio-progress-summary">
       <div>
-        <span>Historical v1 baseline</span>
+        <span>{{ label }} baseline</span>
         <strong>{{ average }}%</strong>
       </div>
       <p>
-        Methodology: <code>axodus-portfolio-development-progress/v1</code>.
-        Last documented assessment: <time datetime="2026-11-20">20 November 2026</time>.
-        Reassessment is blocked because the canonical source is currently unavailable.
+        Methodology: <code>axodus-portfolio-development-progress/{{ version }}</code>.
+        Last documented assessment: <time :datetime="date">{{ formatDate(date) }}</time>.
+        <span v-if="version === 'v1'">Reassessment is blocked because the canonical source is currently unavailable.</span>
       </p>
-      <p>15 programs, equal exact weight <code>1/15</code>; Institutional is included.</p>
+      <p>{{ nuclei.length }} programs, equal exact weight <code>1/{{ nuclei.length }}</code>; Institutional is included.</p>
     </div>
 
-    <div class="portfolio-progress-grid" aria-label="Historical v1 score by program">
+    <div class="portfolio-progress-grid" :aria-label="version + ' score by program'">
       <button
         v-for="nucleus in nuclei"
         :key="nucleus.name"
@@ -73,7 +50,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
         :class="{ 'is-selected': nucleus.name === selectedName }"
         type="button"
         :aria-pressed="nucleus.name === selectedName"
-        :aria-label="`${nucleus.name}: ${nucleus.score}% historical v1 score. Select for details.`"
+        :aria-label="`${nucleus.name}: ${nucleus.score}% ${version} score. Select for details.`"
         @click="selectedName = nucleus.name"
       >
         <span class="portfolio-progress-name">{{ nucleus.name }}</span>
@@ -85,15 +62,15 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     </div>
 
     <div class="portfolio-progress-detail" aria-live="polite">
-      <p><strong>{{ selected.name }}</strong> · {{ selected.internalScore }} historical v1 score</p>
-      <dl>
+      <p><strong>{{ selected.name }}</strong> · {{ selected.internalScore }} {{ version }} score</p>
+      <dl v-if="version === 'v1'">
         <div><dt>Readiness at assessment</dt><dd>{{ selected.readiness }}</dd></div>
         <div><dt>Authority boundary at assessment</dt><dd>{{ selected.boundary }}</dd></div>
       </dl>
     </div>
 
     <p class="portfolio-progress-note">
-      <a href="/overview/portfolio-development-progress">Read the v1 methodology and review record</a>.
+      <a href="/overview/portfolio-development-progress">Read the historical v1 methodology and review record</a>.
     </p>
 
     <section class="portfolio-milestones" aria-labelledby="portfolio-milestones-title">

@@ -1,0 +1,400 @@
+{
+  "input": {
+    "version": "2.0.0",
+    "cutoff": "2026-11-20",
+    "kind": "SYNTHETIC",
+    "population": "20a2b099afefabb59a0b6dfdf29cdc0a779f586d39572219660a45ad3308c88d",
+    "weights": "2fc825a4feda9ce3b842e9472a57bc76d7b655a434ae58266cc50df3666d40c7",
+    "registry": "2ff460dce17edefb0a8e7d17ed87301d419eae5fb38f3cd51ea5bf1e5fae7bd6",
+    "schema": "92556bfdae27d78985cd13ff79b5592346c4da556f70572a219a6d875e028b74",
+    "matrix": "a1b4ed755eebb0b45e4a9ae87ee93b11f4182bf7984afc63bf203bae5e45a59d",
+    "calculator": "7ccea9d2d10c1f24672b9ac60162218463a9f2eb9460b0dba9e861c980f74f0e"
+  },
+  "output": {
+    "capabilities": [
+      {
+        "id": "Core-a",
+        "program": "Core",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 0
+        },
+        "exact": "19/20",
+        "percent": "95.0000"
+      },
+      {
+        "id": "Core-b",
+        "program": "Core",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": "NOT_APPLICABLE"
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Governance-a",
+        "program": "Governance",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Documentation-a",
+        "program": "Documentation",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Dex-a",
+        "program": "Dex",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Defi-a",
+        "program": "Defi",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "AxodusAPP-a",
+        "program": "AxodusAPP",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Business-a",
+        "program": "Business",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Marketplace-a",
+        "program": "Marketplace",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Academy-a",
+        "program": "Academy",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Mining-a",
+        "program": "Mining",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "ACS-a",
+        "program": "ACS",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Trading-a",
+        "program": "Trading",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "BBA-Agency-a",
+        "program": "BBA-Agency",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Lottery-a",
+        "program": "Lottery",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Institutional-a",
+        "program": "Institutional",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Labs-a",
+        "program": "Labs",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "id": "Sentinel-a",
+        "program": "Sentinel",
+        "levels": {
+          "Research": 4,
+          "Requirements and Scope": 4,
+          "Architecture and Contracts": 4,
+          "Implementation": 4,
+          "Validation": 4,
+          "Integration": 4,
+          "Operational Readiness": 4,
+          "Production Readiness": 4
+        },
+        "exact": "1/1",
+        "percent": "100.0000"
+      }
+    ],
+    "programs": [
+      {
+        "name": "Core",
+        "exact": "39/40",
+        "percent": "97.5000"
+      },
+      {
+        "name": "Governance",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Documentation",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Dex",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Defi",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "AxodusAPP",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Business",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Marketplace",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Academy",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Mining",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "ACS",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Trading",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "BBA-Agency",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Lottery",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Institutional",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Labs",
+        "exact": "1/1",
+        "percent": "100.0000"
+      },
+      {
+        "name": "Sentinel",
+        "exact": "1/1",
+        "percent": "100.0000"
+      }
+    ],
+    "portfolio": {
+      "exact": "679/680",
+      "percent": "99.8529"
+    }
+  },
+  "manifest": {
+    "input": "ea8f7f45c6066088a777abb99cb25253b0ee0eff8103e574a490a0b725fc796f",
+    "output": "4f3dfcb529914ccf326b6f3a4e5f3f017781231eb84bc34c0b034f9ba83e044e"
+  }
+}

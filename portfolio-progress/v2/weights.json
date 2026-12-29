@@ -1,0 +1,10 @@
+{
+  "Research": 5,
+  "Requirements and Scope": 10,
+  "Architecture and Contracts": 10,
+  "Implementation": 25,
+  "Validation": 20,
+  "Integration": 15,
+  "Operational Readiness": 10,
+  "Production Readiness": 5
+}

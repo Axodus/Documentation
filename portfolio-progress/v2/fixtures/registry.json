@@ -1,0 +1,111 @@
+{
+  "version": "2.0.0",
+  "kind": "SYNTHETIC",
+  "capabilities": [
+    {
+      "id": "Core-a",
+      "program": "Core",
+      "exclude": {}
+    },
+    {
+      "id": "Core-b",
+      "program": "Core",
+      "exclude": {
+        "Production Readiness": {
+          "reason": "Synthetic capability has no production target",
+          "approval": "fixture-na-1"
+        }
+      }
+    },
+    {
+      "id": "Governance-a",
+      "program": "Governance",
+      "exclude": {}
+    },
+    {
+      "id": "Documentation-a",
+      "program": "Documentation",
+      "exclude": {}
+    },
+    {
+      "id": "Dex-a",
+      "program": "Dex",
+      "exclude": {}
+    },
+    {
+      "id": "Defi-a",
+      "program": "Defi",
+      "exclude": {}
+    },
+    {
+      "id": "AxodusAPP-a",
+      "program": "AxodusAPP",
+      "exclude": {}
+    },
+    {
+      "id": "Business-a",
+      "program": "Business",
+      "exclude": {}
+    },
+    {
+      "id": "Marketplace-a",
+      "program": "Marketplace",
+      "exclude": {}
+    },
+    {
+      "id": "Academy-a",
+      "program": "Academy",
+      "exclude": {}
+    },
+    {
+      "id": "Mining-a",
+      "program": "Mining",
+      "exclude": {}
+    },
+    {
+      "id": "ACS-a",
+      "program": "ACS",
+      "exclude": {}
+    },
+    {
+      "id": "Trading-a",
+      "program": "Trading",
+      "exclude": {}
+    },
+    {
+      "id": "BBA-Agency-a",
+      "program": "BBA-Agency",
+      "exclude": {}
+    },
+    {
+      "id": "Lottery-a",
+      "program": "Lottery",
+      "exclude": {}
+    },
+    {
+      "id": "Institutional-a",
+      "program": "Institutional",
+      "exclude": {}
+    },
+    {
+      "id": "Labs-a",
+      "program": "Labs",
+      "exclude": {}
+    },
+    {
+      "id": "Sentinel-a",
+      "program": "Sentinel",
+      "exclude": {}
+    }
+  ],
+  "criteria": {
+    "levels": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "authority": "fixture-reviewer",
+    "requiredEvidence": "synthetic-reference"
+  }
+}
