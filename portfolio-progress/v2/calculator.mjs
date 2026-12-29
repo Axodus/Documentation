@@ -1,3 +1,4 @@
+import { canonical } from './canonical.mjs'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -14,14 +15,6 @@ const version = '2.0.0'
 
 function requireValid(condition, reason) {
   if (!condition) throw new Error(reason)
-}
-
-function canonical(value) {
-  if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']'
-  if (value && typeof value === 'object') {
-    return '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + canonical(value[k])).join(',') + '}'
-  }
-  return JSON.stringify(value)
 }
 
 export const digest = value => createHash('sha256').update(canonical(value)).digest('hex')

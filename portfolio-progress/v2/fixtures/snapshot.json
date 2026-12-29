@@ -8,7 +8,7 @@
     "registry": "2ff460dce17edefb0a8e7d17ed87301d419eae5fb38f3cd51ea5bf1e5fae7bd6",
     "schema": "92556bfdae27d78985cd13ff79b5592346c4da556f70572a219a6d875e028b74",
     "matrix": "a1b4ed755eebb0b45e4a9ae87ee93b11f4182bf7984afc63bf203bae5e45a59d",
-    "calculator": "7ccea9d2d10c1f24672b9ac60162218463a9f2eb9460b0dba9e861c980f74f0e"
+    "calculator": "8b1cf4c467abbc2756812b9ff18970b8d0a5bc1806ed292be8305abac908fc41"
   },
   "output": {
     "capabilities": [
@@ -394,7 +394,7 @@
     }
   },
   "manifest": {
-    "input": "ea8f7f45c6066088a777abb99cb25253b0ee0eff8103e574a490a0b725fc796f",
+    "input": "d63c0c4ab9917b2ef364369f8cc69ceddfea6e394e11a5524695e35ea78c52d6",
     "output": "4f3dfcb529914ccf326b6f3a4e5f3f017781231eb84bc34c0b034f9ba83e044e"
   }
 }

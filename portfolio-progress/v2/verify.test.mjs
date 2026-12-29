@@ -75,24 +75,46 @@ test('reproduction detects input, manifest and output tampering', () => {
   assert.throws(() => verify(matrix, saved))
 })
 
-test('only separately accepted snapshots move the chart in isolation', () => {
-  const original = chart()
+test('only separately accepted snapshots move the chart in isolation', async () => {
+  const original = await chart()
   assert.equal(original.average, '71.6')
   assert.equal(original.date, '2026-11-20')
   assert.equal(original.nuclei.length, 15)
   assert.equal(ledger.milestones.length, 30)
   const candidate = snapshot(fixture())
   const acceptance = { status: 'ACCEPTED', kind: 'SYNTHETIC', ...candidate.manifest }
-  const view = chart({ snapshot: candidate, acceptance })
+  const view = await chart({ snapshot: candidate, acceptance })
   assert.equal(view.version, 'Synthetic v2')
   assert.equal(view.nuclei[0].score, 97.5)
   assert.equal(view.nuclei.length, 17)
   const changed = fixture()
   changed.rows[0].state = 'REJECTED'
   const next = snapshot(changed)
-  assert.deepEqual(chart({ snapshot: next, acceptance }), original)
-  assert.deepEqual(chart({ snapshot: next }), original)
-  assert.notEqual(chart({ snapshot: next, acceptance: { ...acceptance, ...next.manifest } }).average, view.average)
-  assert.deepEqual(chart({ snapshot: candidate, acceptance, milestones: [...ledger.milestones, { id: 'new' }] }), view)
-  assert.deepEqual(chart(), original)
+  assert.deepEqual(await chart({ snapshot: next, acceptance }), original)
+  assert.deepEqual(await chart({ snapshot: next }), original)
+  assert.notEqual(await chart({ snapshot: next, acceptance: { ...acceptance, ...next.manifest } }).average, view.average)
+  assert.deepEqual(await chart({ snapshot: candidate, acceptance, milestones: [...ledger.milestones, { id: 'new' }] }), view)
+  assert.deepEqual(await chart(), original)
+})
+
+test('stale acceptance and manifest cannot authorize altered input or output', async () => {
+  const candidate = snapshot(fixture())
+  const acceptance = { status: 'ACCEPTED', kind: 'SYNTHETIC', ...candidate.manifest }
+  const fallback = await chart()
+  for (const mutate of [
+    copy => { copy.output.portfolio.percent = '12.0000' },
+    copy => { copy.output.programs[0].percent = '12.0000' },
+    copy => { copy.input.cutoff = '2026-12-01' },
+    copy => { copy.input.matrix = 'changed' },
+    copy => { delete copy.manifest }
+  ]) {
+    const copy = structuredClone(candidate)
+    mutate(copy)
+    assert.deepEqual(await chart({ snapshot: copy, acceptance }), fallback)
+  }
+  const pending = chart({ snapshot: candidate, acceptance })
+  candidate.output.portfolio.percent = '12.0000'
+  assert.equal((await pending).average, '99.8529')
+  assert.deepEqual(await chart(null), fallback)
+  assert.deepEqual(await chart({ snapshot: candidate, acceptance: { ...acceptance, status: 'PENDING' } }), fallback)
 })

@@ -1,17 +1,20 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref, shallowRef } from 'vue'
 import milestoneLedger from '../portfolio-milestones.json'
 
-import { chart } from '../portfolio-chart.mjs'
+import { chart, historicalChart } from '../portfolio-chart.mjs'
 
-const { nuclei, average, date, version } = chart()
-const label = version === 'v1' ? 'Historical v1' : version
-const selectedName = ref(nuclei[0].name)
-const selected = computed(() => nuclei.find((nucleus) => nucleus.name === selectedName.value) ?? nuclei[0])
+// SSR and the initial browser render use the same historical baseline.
+const view = shallowRef(historicalChart())
+onMounted(async () => { view.value = await chart() })
+const nuclei = computed(() => view.value.nuclei)
+const label = computed(() => view.value.version === 'v1' ? 'Historical v1' : view.value.version)
+const selectedName = ref(nuclei.value[0].name)
+const selected = computed(() => nuclei.value.find((nucleus) => nucleus.name === selectedName.value) ?? nuclei.value[0])
 const programFilter = ref('')
 const visibleLimit = ref(6)
 const milestones = [...milestoneLedger.milestones].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
-const filterOptions = [...new Set([...nuclei.map(({ name }) => name), ...milestones.map(({ program }) => program)])].sort()
+const filterOptions = [...new Set([...nuclei.value.map(({ name }) => name), ...milestones.map(({ program }) => program)])].sort()
 const filteredMilestones = computed(() => milestones.filter(({ program }) => !programFilter.value || program === programFilter.value))
 const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date))
 </script>
@@ -32,17 +35,17 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     <div class="portfolio-progress-summary">
       <div>
         <span>{{ label }} baseline</span>
-        <strong>{{ average }}%</strong>
+        <strong>{{ view.average }}%</strong>
       </div>
       <p>
-        Methodology: <code>axodus-portfolio-development-progress/{{ version }}</code>.
-        Last documented assessment: <time :datetime="date">{{ formatDate(date) }}</time>.
-        <span v-if="version === 'v1'">Reassessment is blocked because the canonical source is currently unavailable.</span>
+        Methodology: <code>axodus-portfolio-development-progress/{{ view.version }}</code>.
+        Last documented assessment: <time :datetime="view.date">{{ formatDate(view.date) }}</time>.
+        <span v-if="view.version === 'v1'">Reassessment is blocked because the canonical source is currently unavailable.</span>
       </p>
       <p>{{ nuclei.length }} programs, equal exact weight <code>1/{{ nuclei.length }}</code>; Institutional is included.</p>
     </div>
 
-    <div class="portfolio-progress-grid" :aria-label="version + ' score by program'">
+    <div class="portfolio-progress-grid" :aria-label="view.version + ' score by program'">
       <button
         v-for="nucleus in nuclei"
         :key="nucleus.name"
@@ -50,7 +53,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
         :class="{ 'is-selected': nucleus.name === selectedName }"
         type="button"
         :aria-pressed="nucleus.name === selectedName"
-        :aria-label="`${nucleus.name}: ${nucleus.score}% ${version} score. Select for details.`"
+        :aria-label="`${nucleus.name}: ${nucleus.score}% ${view.version} score. Select for details.`"
         @click="selectedName = nucleus.name"
       >
         <span class="portfolio-progress-name">{{ nucleus.name }}</span>
@@ -62,8 +65,8 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     </div>
 
     <div class="portfolio-progress-detail" aria-live="polite">
-      <p><strong>{{ selected.name }}</strong> · {{ selected.internalScore }} {{ version }} score</p>
-      <dl v-if="version === 'v1'">
+      <p><strong>{{ selected.name }}</strong> · {{ selected.internalScore }} {{ view.version }} score</p>
+      <dl v-if="view.version === 'v1'">
         <div><dt>Readiness at assessment</dt><dd>{{ selected.readiness }}</dd></div>
         <div><dt>Authority boundary at assessment</dt><dd>{{ selected.boundary }}</dd></div>
       </dl>
