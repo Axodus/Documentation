@@ -3,6 +3,17 @@ import published from '../../../portfolio-progress/v2/accepted.json' with { type
 
 import { canonical } from '../../../portfolio-progress/v2/canonical.mjs'
 
+export function formatPercent(value, exact) {
+  if (exact !== undefined) {
+    const [numerator, denominator] = exact.split('/').map(BigInt)
+    if (numerator === denominator && denominator > 0n) return '100%'
+    const rounded = (100n * numerator + denominator / 2n) / denominator
+    return `${rounded < 100n ? rounded : 99n}%`
+  }
+  const percent = Number.parseFloat(value)
+  return percent === 100 ? '100%' : `${Math.min(99, Math.round(percent))}%`
+}
+
 export function historicalChart() {
   return { ...historical, version: 'v1' }
 }
@@ -31,8 +42,9 @@ export async function chart(record = published) {
       version: snapshot.input.kind === 'SYNTHETIC' ? 'Synthetic v2' : 'v2',
       date: snapshot.input.cutoff,
       average: portfolio.percent,
-      nuclei: programs.map(({ name, percent }) => ({
-        name, score: Number(percent), internalScore: percent + '%', readiness: '', boundary: ''
+      averageExact: portfolio.exact,
+      nuclei: programs.map(({ name, percent, exact }) => ({
+        name, exact, score: Number(percent), internalScore: percent + '%', readiness: '', boundary: ''
       }))
     }
   } catch {

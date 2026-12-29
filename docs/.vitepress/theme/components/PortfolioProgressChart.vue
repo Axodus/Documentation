@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import milestoneLedger from '../portfolio-milestones.json'
 
-import { chart, historicalChart } from '../portfolio-chart.mjs'
+import { chart, formatPercent, historicalChart } from '../portfolio-chart.mjs'
 
 // SSR and the initial browser render use the same historical baseline.
 const view = shallowRef(historicalChart())
@@ -37,7 +37,6 @@ const visibleLimit = ref(6)
 const milestones = [...milestoneLedger.milestones].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
 const filterOptions = [...new Set([...nuclei.value.map(({ name }) => name), ...milestones.map(({ program }) => program)])].sort()
 const filteredMilestones = computed(() => milestones.filter(({ program }) => !programFilter.value || program === programFilter.value))
-const formatPercent = (value: string | number) => `${Math.round(Number.parseFloat(String(value)))}%`
 const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date))
 </script>
 
@@ -56,14 +55,14 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
 
     <section v-if="demonstration" class="portfolio-demo" aria-labelledby="portfolio-demo-title">
       <h3 id="portfolio-demo-title">DEV demonstration — synthetic data, not an Axodus assessment</h3>
-      <p>V2 · {{ demonstration.nuclei.length }} programs · <span class="portfolio-percent">{{ formatPercent(demonstration.average) }}</span> synthetic average</p>
+      <p>V2 · {{ demonstration.nuclei.length }} programs · <span class="portfolio-percent">{{ formatPercent(demonstration.average, demonstration.averageExact) }}</span> synthetic average</p>
       <ul class="portfolio-progress-grid">
         <li v-for="program in demonstration.nuclei" :key="program.name" class="portfolio-progress-row">
           <span class="portfolio-progress-name">{{ program.name }}</span>
           <span class="portfolio-progress-track" aria-hidden="true">
             <span class="portfolio-progress-fill" :style="{ width: `${program.score}%` }"></span>
           </span>
-          <span class="portfolio-progress-value">{{ formatPercent(program.internalScore) }}</span>
+          <span class="portfolio-progress-value">{{ formatPercent(program.internalScore, program.exact) }}</span>
         </li>
       </ul>
     </section>
@@ -71,7 +70,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     <div class="portfolio-progress-summary">
       <div>
         <span>{{ label }} baseline</span>
-        <strong class="portfolio-percent">{{ formatPercent(view.average) }}</strong>
+        <strong class="portfolio-percent">{{ formatPercent(view.average, view.averageExact) }}</strong>
       </div>
       <p>
         Methodology: <code>axodus-portfolio-development-progress/{{ view.version }}</code>.
@@ -89,19 +88,19 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
         :class="{ 'is-selected': nucleus.name === selectedName }"
         type="button"
         :aria-pressed="nucleus.name === selectedName"
-        :aria-label="`${nucleus.name}: ${formatPercent(nucleus.score)} ${view.version} score. Select for details.`"
+        :aria-label="`${nucleus.name}: ${formatPercent(nucleus.score, nucleus.exact)} ${view.version} score. Select for details.`"
         @click="selectedName = nucleus.name"
       >
         <span class="portfolio-progress-name">{{ nucleus.name }}</span>
         <span class="portfolio-progress-track" aria-hidden="true">
           <span class="portfolio-progress-fill" :style="{ width: `${nucleus.score}%` }"></span>
         </span>
-        <span class="portfolio-progress-value">{{ formatPercent(nucleus.score) }}</span>
+        <span class="portfolio-progress-value">{{ formatPercent(nucleus.score, nucleus.exact) }}</span>
       </button>
     </div>
 
     <div class="portfolio-progress-detail" aria-live="polite">
-      <p><strong>{{ selected.name }}</strong> · <span class="portfolio-percent">{{ formatPercent(selected.internalScore) }}</span> {{ view.version }} score</p>
+      <p><strong>{{ selected.name }}</strong> · <span class="portfolio-percent">{{ formatPercent(selected.internalScore, selected.exact) }}</span> {{ view.version }} score</p>
       <dl v-if="view.version === 'v1'">
         <div><dt>Readiness at assessment</dt><dd>{{ selected.readiness }}</dd></div>
         <div><dt>Authority boundary at assessment</dt><dd>{{ selected.boundary }}</dd></div>
