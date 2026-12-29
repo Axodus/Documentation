@@ -6,7 +6,28 @@ import { chart, historicalChart } from '../portfolio-chart.mjs'
 
 // SSR and the initial browser render use the same historical baseline.
 const view = shallowRef(historicalChart())
-onMounted(async () => { view.value = await chart() })
+declare const __PORTFOLIO_DEV_PREVIEW__: boolean
+const demonstration = shallowRef<ReturnType<typeof historicalChart> | null>(null)
+
+onMounted(async () => {
+  view.value = await chart()
+  if (!__PORTFOLIO_DEV_PREVIEW__) return
+
+  const { default: snapshot } = await import('../../../../portfolio-progress/v2/fixtures/snapshot.json')
+  const preview = await chart({
+    snapshot,
+    // Pin the verified fixture independently of the downloaded manifest.
+    acceptance: {
+      status: 'ACCEPTED',
+      kind: 'SYNTHETIC',
+      input: 'd63c0c4ab9917b2ef364369f8cc69ceddfea6e394e11a5524695e35ea78c52d6',
+      output: '4f3dfcb529914ccf326b6f3a4e5f3f017781231eb84bc34c0b034f9ba83e044e'
+    }
+  })
+  if (preview.version === 'Synthetic v2' && preview.nuclei.length === 17) {
+    demonstration.value = preview
+  }
+})
 const nuclei = computed(() => view.value.nuclei)
 const label = computed(() => view.value.version === 'v1' ? 'Historical v1' : view.value.version)
 const selectedName = ref(nuclei.value[0].name)
@@ -31,6 +52,20 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
         Milestones below continue to be updated independently.
       </p>
     </div>
+
+    <section v-if="demonstration" class="portfolio-demo" aria-labelledby="portfolio-demo-title">
+      <h3 id="portfolio-demo-title">DEV demonstration — synthetic data, not an Axodus assessment</h3>
+      <p>V2 · {{ demonstration.nuclei.length }} programs · {{ demonstration.average }}% synthetic average</p>
+      <ul class="portfolio-progress-grid">
+        <li v-for="program in demonstration.nuclei" :key="program.name" class="portfolio-progress-row">
+          <span class="portfolio-progress-name">{{ program.name }}</span>
+          <span class="portfolio-progress-track" aria-hidden="true">
+            <span class="portfolio-progress-fill" :style="{ width: `${program.score}%` }"></span>
+          </span>
+          <span class="portfolio-progress-value">{{ program.internalScore }}</span>
+        </li>
+      </ul>
+    </section>
 
     <div class="portfolio-progress-summary">
       <div>
@@ -110,6 +145,28 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
 </template>
 
 <style scoped>
+.portfolio-demo {
+  margin: 28px 0;
+  padding: 20px;
+  border: 2px solid var(--vp-c-brand-1);
+  border-radius: 12px;
+}
+
+.portfolio-demo h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.portfolio-demo ul {
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio-demo .portfolio-progress-row {
+  grid-template-columns: minmax(105px, 0.5fr) minmax(0, 1fr) 80px;
+  cursor: default;
+}
+
 #portfolio-progress-title,
 #portfolio-milestones-title {
   scroll-margin-top: calc(var(--vp-nav-height) + 1rem);

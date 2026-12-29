@@ -334,6 +334,11 @@ export default defineConfig({
     transformItems: (items) => items.filter((item) => item.url !== 'README' && !item.url.endsWith('/README'))
   },
   vite: {
+    define: {
+      __PORTFOLIO_DEV_PREVIEW__: JSON.stringify(
+        process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'dev'
+      )
+    },
     publicDir: fileURLToPath(new URL('../../public', import.meta.url))
   },
   transformPageData(pageData) {
