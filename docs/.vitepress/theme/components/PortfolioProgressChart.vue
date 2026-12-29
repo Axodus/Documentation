@@ -37,6 +37,7 @@ const visibleLimit = ref(6)
 const milestones = [...milestoneLedger.milestones].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
 const filterOptions = [...new Set([...nuclei.value.map(({ name }) => name), ...milestones.map(({ program }) => program)])].sort()
 const filteredMilestones = computed(() => milestones.filter(({ program }) => !programFilter.value || program === programFilter.value))
+const formatPercent = (value: string | number) => `${Math.round(Number.parseFloat(String(value)))}%`
 const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date))
 </script>
 
@@ -55,14 +56,14 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
 
     <section v-if="demonstration" class="portfolio-demo" aria-labelledby="portfolio-demo-title">
       <h3 id="portfolio-demo-title">DEV demonstration — synthetic data, not an Axodus assessment</h3>
-      <p>V2 · {{ demonstration.nuclei.length }} programs · {{ demonstration.average }}% synthetic average</p>
+      <p>V2 · {{ demonstration.nuclei.length }} programs · <span class="portfolio-percent">{{ formatPercent(demonstration.average) }}</span> synthetic average</p>
       <ul class="portfolio-progress-grid">
         <li v-for="program in demonstration.nuclei" :key="program.name" class="portfolio-progress-row">
           <span class="portfolio-progress-name">{{ program.name }}</span>
           <span class="portfolio-progress-track" aria-hidden="true">
             <span class="portfolio-progress-fill" :style="{ width: `${program.score}%` }"></span>
           </span>
-          <span class="portfolio-progress-value">{{ program.internalScore }}</span>
+          <span class="portfolio-progress-value">{{ formatPercent(program.internalScore) }}</span>
         </li>
       </ul>
     </section>
@@ -70,7 +71,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     <div class="portfolio-progress-summary">
       <div>
         <span>{{ label }} baseline</span>
-        <strong>{{ view.average }}%</strong>
+        <strong class="portfolio-percent">{{ formatPercent(view.average) }}</strong>
       </div>
       <p>
         Methodology: <code>axodus-portfolio-development-progress/{{ view.version }}</code>.
@@ -88,19 +89,19 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
         :class="{ 'is-selected': nucleus.name === selectedName }"
         type="button"
         :aria-pressed="nucleus.name === selectedName"
-        :aria-label="`${nucleus.name}: ${nucleus.score}% ${view.version} score. Select for details.`"
+        :aria-label="`${nucleus.name}: ${formatPercent(nucleus.score)} ${view.version} score. Select for details.`"
         @click="selectedName = nucleus.name"
       >
         <span class="portfolio-progress-name">{{ nucleus.name }}</span>
         <span class="portfolio-progress-track" aria-hidden="true">
           <span class="portfolio-progress-fill" :style="{ width: `${nucleus.score}%` }"></span>
         </span>
-        <span class="portfolio-progress-value">{{ nucleus.score }}%</span>
+        <span class="portfolio-progress-value">{{ formatPercent(nucleus.score) }}</span>
       </button>
     </div>
 
     <div class="portfolio-progress-detail" aria-live="polite">
-      <p><strong>{{ selected.name }}</strong> · {{ selected.internalScore }} {{ view.version }} score</p>
+      <p><strong>{{ selected.name }}</strong> · <span class="portfolio-percent">{{ formatPercent(selected.internalScore) }}</span> {{ view.version }} score</p>
       <dl v-if="view.version === 'v1'">
         <div><dt>Readiness at assessment</dt><dd>{{ selected.readiness }}</dd></div>
         <div><dt>Authority boundary at assessment</dt><dd>{{ selected.boundary }}</dd></div>
@@ -145,6 +146,11 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
 </template>
 
 <style scoped>
+.portfolio-percent,
+.portfolio-progress-value {
+  white-space: nowrap;
+}
+
 .portfolio-demo {
   margin: 28px 0;
   padding: 20px;
