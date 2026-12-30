@@ -1,6 +1,16 @@
 {
-  "reviewedThrough": "2026-12-28",
+  "reviewedThrough": "2026-12-29",
   "milestones": [
+    {
+      "id": "documentation-portfolio-progress-v2-dev-implementation",
+      "program": "Documentation",
+      "date": "2026-12-29",
+      "stage": "Implemented",
+      "title": "Portfolio Progress V2 calculator and synthetic DEV preview implemented",
+      "outcome": "A versioned calculator, reproducible synthetic snapshot and DEV chart preview cover 17 programs. The historical v1 baseline remains separate; no real V2 assessment has been published.",
+      "next": "Finalize the capability registry and acceptance criteria, then verify canonical evidence before a real assessment.",
+      "source": "https://github.com/Axodus/Documentation/tree/511ee8421e40f652aaf9357790cfd6fa3357c40c"
+    },
     {
       "id": "labs-quant-studio-dashboard-integration",
       "program": "Labs",
