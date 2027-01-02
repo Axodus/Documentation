@@ -1,0 +1,509 @@
+{
+  "version": "1.0.0",
+  "environment": "DEV",
+  "custodian": "Dom Ramiro",
+  "nuclei": [
+    {
+      "nn": "00",
+      "id": "11.00.00",
+      "name": "Shared infrastructure",
+      "first": 11000,
+      "last": 11099,
+      "owner": "Core",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "01",
+      "id": "11.01.00",
+      "name": "Governance",
+      "first": 11100,
+      "last": 11199,
+      "owner": "Governance",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "02",
+      "id": "11.02.00",
+      "name": "Trading",
+      "first": 11200,
+      "last": 11299,
+      "owner": "Trading",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "03",
+      "id": "11.03.00",
+      "name": "Core",
+      "first": 11300,
+      "last": 11399,
+      "owner": "Core",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "04",
+      "id": "11.04.00",
+      "name": "Documentation",
+      "first": 11400,
+      "last": 11499,
+      "owner": "Documentation",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "05",
+      "id": "11.05.00",
+      "name": "AxodusAPP",
+      "first": 11500,
+      "last": 11599,
+      "owner": "AxodusAPP",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "06",
+      "id": "11.06.00",
+      "name": "ACS",
+      "first": 11600,
+      "last": 11699,
+      "owner": "ACS",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "07",
+      "id": "11.07.00",
+      "name": "Business",
+      "first": 11700,
+      "last": 11799,
+      "owner": "Business",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "08",
+      "id": "11.08.00",
+      "name": "Sentinel",
+      "first": 11800,
+      "last": 11899,
+      "owner": "Sentinel",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "09",
+      "id": "11.09.00",
+      "name": "Mining",
+      "first": 11900,
+      "last": 11999,
+      "owner": "Mining",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "10",
+      "id": "11.10.00",
+      "name": "DEX",
+      "first": 12000,
+      "last": 12099,
+      "owner": "DEX",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "11",
+      "id": "11.11.00",
+      "name": "DeFi",
+      "first": 12100,
+      "last": 12199,
+      "owner": "DeFi",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "12",
+      "id": "11.12.00",
+      "name": "Marketplace",
+      "first": 12200,
+      "last": 12299,
+      "owner": "Marketplace",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "13",
+      "id": "11.13.00",
+      "name": "Academy",
+      "first": 12300,
+      "last": 12399,
+      "owner": "Academy",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "14",
+      "id": "11.14.00",
+      "name": "BBA-Agency",
+      "first": 12400,
+      "last": 12499,
+      "owner": "BBA-Agency",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "15",
+      "id": "11.15.00",
+      "name": "Lottery",
+      "first": 12500,
+      "last": 12599,
+      "owner": "Lottery",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "16",
+      "id": "11.16.00",
+      "name": "Institutional",
+      "first": 12600,
+      "last": 12699,
+      "owner": "Institutional",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "17",
+      "id": "11.17.00",
+      "name": "Labs",
+      "first": 12700,
+      "last": 12799,
+      "owner": "Labs",
+      "state": "RESERVED",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "18",
+      "id": "11.18.00",
+      "name": "Runtime",
+      "first": 12800,
+      "last": 12899,
+      "owner": "Core",
+      "state": "RESERVED_PENDING_RECONCILIATION",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED_PENDING_RECONCILIATION",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "19",
+      "id": "11.19.00",
+      "name": "Treasury",
+      "first": 12900,
+      "last": 12999,
+      "owner": "Core",
+      "state": "RESERVED_PENDING_RECONCILIATION",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED_PENDING_RECONCILIATION",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "20",
+      "id": "11.20.00",
+      "name": "Tokenomics",
+      "first": 13000,
+      "last": 13099,
+      "owner": "Core",
+      "state": "RESERVED_PENDING_RECONCILIATION",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED_PENDING_RECONCILIATION",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "21",
+      "id": "11.21.00",
+      "name": "Accountability",
+      "first": 13100,
+      "last": 13199,
+      "owner": "Core",
+      "state": "RESERVED_PENDING_RECONCILIATION",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED_PENDING_RECONCILIATION",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    },
+    {
+      "nn": "22",
+      "id": "11.22.00",
+      "name": "Security",
+      "first": 13200,
+      "last": 13299,
+      "owner": "Core",
+      "state": "RESERVED_PENDING_RECONCILIATION",
+      "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "RESERVED_PENDING_RECONCILIATION",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CTO-DEC-PORT-REGISTRY-01"
+        }
+      ]
+    }
+  ],
+  "unassigned_nn": {
+    "first": "23",
+    "last": "99"
+  },
+  "products": [
+    {
+      "id": "11.02.01",
+      "nn": "02",
+      "pp": "01",
+      "name": "WhiteRabbit",
+      "reference_port": 11201,
+      "repository": "Axodus/Trading",
+      "documented_posture": "Official Trading strategy product with governed DEV evidence and gated execution",
+      "evidence": [
+        {
+          "repository": "Axodus/Trading",
+          "commit": "a3b60bcfce4a4ea7bab4df768fa31a7ee78020d1",
+          "path": ".instructions/DECISIONS.md"
+        },
+        {
+          "repository": "Axodus/Documentation",
+          "commit": "bb225311e4657c6df4b0196b4d233877ff49e47f",
+          "path": "docs/.vitepress/theme/portfolio-milestones.json"
+        }
+      ],
+      "owner": "Trading",
+      "state": "ALLOCATED",
+      "authority": "AXODUS-CORE-IMP-PORT-REGISTRY-01",
+      "version": 1,
+      "effective": "2027-01-02",
+      "history": [
+        {
+          "version": 1,
+          "state": "ALLOCATED",
+          "effective": "2027-01-02",
+          "authority": "AXODUS-CORE-IMP-PORT-REGISTRY-01"
+        }
+      ]
+    }
+  ],
+  "retired": [],
+  "exceptions": []
+}
