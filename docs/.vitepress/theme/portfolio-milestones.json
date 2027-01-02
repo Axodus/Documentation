@@ -1,6 +1,26 @@
 {
-  "reviewedThrough": "2026-12-29",
+  "reviewedThrough": "2027-01-01",
   "milestones": [
+    {
+      "id": "acs-qwen3-4b-lora-adapter-custody",
+      "program": "ACS",
+      "date": "2027-01-01",
+      "stage": "Implemented",
+      "title": "Experimental Qwen3-4B LoRA adapter placed under version control",
+      "outcome": "The public DEV commit contains adapter weights, PEFT configuration, tokenizer files, a chat template, and export metadata. This establishes artifact custody; the model card does not provide completed evaluation results, and the exact checkpoint and runtime acceptance are not demonstrated by the commit.",
+      "next": "Reconcile the export identity and model card, then document reproducible evaluation before any model selection or deployment.",
+      "source": "https://github.com/Axodus/ACS/commit/0e2b6e851b787c5ae60101fbb382577388912671"
+    },
+    {
+      "id": "acs-specialist-local-dataset-inventory",
+      "program": "ACS",
+      "date": "2026-12-31",
+      "stage": "Defined",
+      "title": "Specialist SLM dataset library and separation rules documented",
+      "outcome": "ACS versioned the local dataset inventory, package boundaries, overlap warning, and explicit separation of training, evaluation, test, canary and private review material. The research packages themselves remain excluded from Git.",
+      "next": "Reconcile package versions and provenance against the specialist inventory before selecting any dataset for an authorized training run.",
+      "source": "https://github.com/Axodus/ACS/blob/961e7a6d38dc9cdfa6dc0d8e339b19aeccd2f51c/SLMs/Datasets/README.md"
+    },
     {
       "id": "documentation-portfolio-progress-v2-dev-implementation",
       "program": "Documentation",
